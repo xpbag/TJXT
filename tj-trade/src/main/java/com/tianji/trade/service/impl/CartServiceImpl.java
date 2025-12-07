@@ -91,6 +91,7 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
     }
 
     private boolean checkCourseExists(Long courseId, Long userId) {
+        // 类型转变
         Long count = lambdaQuery()
                 .eq(Cart::getUserId, userId)
                 .eq(Cart::getCourseId, courseId)
